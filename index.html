@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FaileaX - Wear Your Imagination</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Variables for a customizable color scheme */
+        :root {
+            --primary-color: #007bff; /* A vibrant blue, inspired by your logo */
+            --accent-color-1: #ffc107; /* A bright yellow, inspired by your logo */
+            --accent-color-2: #28a745; /* A complementary green for dynamism */
+            --text-color-light: #fff;
+            --text-color-dark: #333;
+            --bg-color-1: #fff;
+            --bg-color-2: #f4f4f4;
+        }
+
+        /* General Styles */
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color-1);
+            color: var(--text-color-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+            padding: 20px 0;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        .logo-container {
+            margin-bottom: 10px;
+        }
+
+        .logo-container img {
+            max-width: 180px; /* Adjust logo size as needed */
+            height: auto;
+        }
+
+        header h1 {
+            font-family: 'Bangers', cursive;
+            font-size: 0; /* Hide text H1 as logo is image */
+            margin: 0;
+            color: var(--primary-color);
+            text-shadow: 4px 4px 0 var(--accent-color-1);
+        }
+
+        header p {
+            font-size: 1.2em;
+            color: #555;
+            margin-top: 5px;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            text-align: center;
+            padding: 80px 20px;
+            background: linear-gradient(45deg, var(--accent-color-1), var(--accent-color-2));
+            color: var(--text-color-dark);
+            border-radius: 20px;
+            margin-bottom: 50px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-character {
+            position: absolute;
+            bottom: -50px;
+            right: 5%;
+            width: 250px; /* Adjust size as needed */
+            height: auto;
+            z-index: 10;
+        }
+
+        .hero h2 {
+            font-family: 'Bangers', cursive;
+            font-size: 5em;
+            margin: 0;
+            color: var(--text-color-dark);
+        }
+
+        .hero p {
+            font-size: 1.5em;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        .hero .cta-button {
+            background-color: var(--primary-color);
+            color: var(--text-color-light);
+            padding: 15px 30px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.2em;
+            border-radius: 50px;
+            transition: background-color 0.3s;
+        }
+
+        .hero .cta-button:hover {
+            background-color: #0056b3; /* Darker blue on hover */
+        }
+
+        /* Sections */
+        .gallery {
+            background-color: var(--bg-color-2);
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .gallery h2 {
+            font-family: 'Bangers', cursive;
+            font-size: 3em;
+            color: var(--primary-color);
+            margin-bottom: 40px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+        }
+
+        .product {
+            background-color: var(--bg-color-1);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+            text-align: left; /* Align text to the left */
+        }
+
+        .product:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .product img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        .product h3 {
+            margin: 15px 0 5px;
+            color: var(--primary-color);
+        }
+        
+        .product-price {
+            font-size: 1.5em;
+            color: #000;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .product-details {
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 15px;
+        }
+
+        .product-details ul {
+            list-style: none;
+            padding: 0;
+            margin: 5px 0 0;
+        }
+        
+        .product-details li {
+            margin-bottom: 5px;
+        }
+        
+        .product-details strong {
+            color: #333;
+        }
+
+        /* About Section with Character */
+        .about {
+            padding: 60px 0;
+            background: var(--bg-color-1);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-character {
+            flex: 0 0 300px; /* Character image size */
+        }
+
+        .about-character img {
+            width: 100%;
+            height: auto;
+            transform: rotate(-5deg); /* A playful tilt */
+        }
+
+        /* How to Order & Social Section */
+        .social {
+            text-align: center;
+            padding: 60px 0;
+            background: linear-gradient(135deg, var(--accent-color-2), var(--accent-color-1));
+            color: var(--text-color-dark);
+            border-top-left-radius: 50px; /* Curved edge for a playful feel */
+            border-top-right-radius: 50px;
+        }
+
+        .social h2 {
+            font-family: 'Bangers', cursive;
+            font-size: 3em;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .social p {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+        }
+
+        .instagram-button {
+            background-color: var(--primary-color);
+            color: var(--text-color-light);
+            padding: 15px 40px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.5em;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .instagram-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px 0;
+            background: var(--primary-color);
+            color: var(--text-color-light);
+        }
+
+        /* Mobile adjustments */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.5em;
+            }
+            .hero h2 {
+                font-size: 3em;
+            }
+            .about-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            .about-character {
+                order: -1;
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo-container">
+                <img src="FaileaX logo.jpg" alt="FaileaX Logo">
+            </div>
+            <h1>FaileaX</h1> 
+            <p>Wear Your Imagination</p>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h2>The Art Is On The Shirt.</h2>
+                <p>Welcome to FaileaX, where every tee is a piece of art. Explore our collection of unique, hand-drawn graphic tees inspired by your favorite anime and cartoons.</p>
+                <a href="#gallery" class="cta-button">Browse The Collection</a>
+            </div>
+            <img src="272f6f3e04e4d7061381428953801633.jpg" alt="A fun character promoting the website" class="hero-character">
+        </section>
+
+        <section id="gallery" class="gallery">
+            <div class="container">
+                <h2>Our Latest Designs</h2>
+                <div class="product-grid">
+                    <div class="product">
+                        <img src="4.jpg" alt="Tom and Jerry T-shirt">
+                        <h3>Tom & Jerry Tee</h3>
+                        <p class="product-price">₹299</p>
+                        <div class="product-details">
+                            <p>An iconic duo in a fun, comic strip style. This design is a timeless classic.</p>
+                            <ul>
+                                <li><strong>Colors:</strong> White, Black, Red, Lavender</li>
+                                <li><strong>Sizes:</strong> S, M, L, XL</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="product">
+                        <img src="6.jpg" alt="Vacation in the Beach T-shirt">
+                        <h3>Vacation Vibes Tee</h3>
+                        <p class="product-price">₹299</p>
+                        <div class="product-details">
+                            <p>Capture the feeling of a perfect sunset with this vintage beach-themed graphic.</p>
+                            <ul>
+                                <li><strong>Colors:</strong> Black, White, Red, Lavender</li>
+                                <li><strong>Sizes:</strong> S, M, L, XL</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="product">
+                        <img src="8.jpg" alt="We Are Best T-shirt">
+                        <h3>Anime Trio Tee</h3>
+                        <p class="product-price">₹299</p>
+                        <div class="product-details">
+                            <p>A stylish tribute to three of the most popular characters in anime history.</p>
+                            <ul>
+                                <li><strong>Colors:</strong> White, Black, Red, Lavender</li>
+                                <li><strong>Sizes:</strong> S, M, L, XL</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="product">
+                        <img src="2.jpg" alt="Stay Humble T-shirt">
+                        <h3>Stay Humble Tee</h3>
+                        <p class="product-price">₹299</p>
+                        <div class="product-details">
+                            <p>A modern, motivational tee with a unique typographic design.</p>
+                            <ul>
+                                <li><strong>Colors:</strong> Black, White, Red, Lavender</li>
+                                <li><strong>Sizes:</strong> S, M, L, XL</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="product">
+                        <img src="3.jpg" alt="Always Be Brave T-shirt">
+                        <h3>Always Be Brave Tee</h3>
+                        <p class="product-price">₹299</p>
+                        <div class="product-details">
+                            <p>Stand out with this bold, graphic tee that encourages you to be brave and awesome.</p>
+                            <ul>
+                                <li><strong>Colors:</strong> White, Black, Red, Lavender</li>
+                                <li><strong>Sizes:</strong> S, M, L, XL</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="product">
+                        <img src="5.jpg" alt="Good Vibes Only T-shirt">
+                        <h3>Good Vibes Tee</h3>
+                        <p class="product-price">₹299</p>
+                        <div class="product-details">
+                            <p>Spread positivity with this eye-catching typographic design.</p>
+                            <ul>
+                                <li><strong>Colors:</strong> Black, White, Red, Lavender</li>
+                                <li><strong>Sizes:</strong> S, M, L, XL</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="product">
+                        <img src="1.jpg" alt="Anime Character T-shirt">
+                        <h3>Demon Hunter Tee</h3>
+                        <p class="product-price">₹299</p>
+                        <div class="product-details">
+                            <p>A powerful design featuring a stylized anime character with dynamic art.</p>
+                            <ul>
+                                <li><strong>Colors:</strong> Lavender, White, Black, Red</li>
+                                <li><strong>Sizes:</strong> S, M, L, XL</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="product">
+                        <img src="7.jpg" alt="Urban Sundown T-shirt">
+                        <h3>Urban Sundown Tee</h3>
+                        <p class="product-price">₹299</p>
+                        <div class="product-details">
+                            <p>A cool, urban graphic tee that captures the feel of a cityscape at sunset.</p>
+                            <ul>
+                                <li><strong>Colors:</strong> Black, White, Red, Lavender</li>
+                                <li><strong>Sizes:</strong> S, M, L, XL</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="about">
+            <div class="container">
+                <h2>Who We Are</h2>
+                <div class="about-content">
+                    <div class="about-text">
+                        <p>FaileaX is more than just a clothing brand; it's a community of creators and fans. We're dedicated to bringing your favorite fictional worlds to life through high-quality, wearable art. Each piece is a tribute to the stories that inspire us, from classic anime series to unforgettable animated films. Our mission is to let you wear your passions with pride.</p>
+                    </div>
+                    <div class="about-character">
+                        <img src="272f6f3e04e4d7061381428953801633.jpg" alt="A character expressing happiness">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="social">
+            <div class="container">
+                <h2>Ready to Order?</h2>
+                <p>All of our designs are available exclusively through our Instagram. Simply send us a message with the design you love, and we'll take care of the rest!</p>
+                <a href="https://www.instagram.com/your_instagram_handle" class="instagram-button">Order via Instagram</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 FaileaX. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
